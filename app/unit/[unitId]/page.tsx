@@ -61,7 +61,7 @@ export default async function UnitPage({ params }: Props) {
           )}
         </section>
 
-        <UnitChapterSelector chapters={chapters} />
+        <UnitChapterSelector chapters={chapters} unitId={unit.id} />
       </div>
     </main>
   );

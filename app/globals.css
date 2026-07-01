@@ -30,6 +30,14 @@ body {
     display: none !important;
   }
 
+  .quiz-answer {
+    display: none !important;
+  }
+
+  body.print-answers .quiz-answer {
+    display: block !important;
+  }
+
   body {
     background: #ffffff;
     color: #000000;

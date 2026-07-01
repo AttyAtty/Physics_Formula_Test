@@ -8,6 +8,8 @@ export type UnitId =
 
 export type QuizMode = "name-to-formula" | "formula-to-name" | "fill-blank";
 
+export type QuizCount = "all" | "5" | "10" | "15";
+
 export type Unit = {
   id: UnitId;
   name: string;

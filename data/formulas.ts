@@ -126,6 +126,10 @@ export function getChaptersByUnit(unitId: string) {
   return chapters.filter((chapter) => chapter.unitId === unitId);
 }
 
+export function getChapterIdsByUnit(unitId: string) {
+  return getChaptersByUnit(unitId).map((chapter) => chapter.id);
+}
+
 export function getChapterById(chapterId: string) {
   return chapters.find((chapter) => chapter.id === chapterId);
 }

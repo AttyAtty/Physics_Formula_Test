@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Chapter, QuizMode } from "@/types/formula";
+import type { Chapter, QuizCount, QuizMode, UnitId } from "@/types/formula";
 
 type Props = {
   chapters: Chapter[];
+  unitId: UnitId;
 };
 
 const quizModes: { id: QuizMode; label: string }[] = [
@@ -14,12 +15,20 @@ const quizModes: { id: QuizMode; label: string }[] = [
   { id: "fill-blank", label: "穴埋め問題" },
 ];
 
-export default function UnitChapterSelector({ chapters }: Props) {
+const quizCounts: { id: QuizCount; label: string }[] = [
+  { id: "all", label: "全問" },
+  { id: "5", label: "5問" },
+  { id: "10", label: "10問" },
+  { id: "15", label: "15問" },
+];
+
+export default function UnitChapterSelector({ chapters, unitId }: Props) {
   const router = useRouter();
   const [selectedChapterIds, setSelectedChapterIds] = useState<string[]>(
     chapters.map((chapter) => chapter.id),
   );
   const [mode, setMode] = useState<QuizMode>("name-to-formula");
+  const [count, setCount] = useState<QuizCount>("all");
 
   const canCreateQuiz = selectedChapterIds.length > 0;
   const selectedLabel = useMemo(
@@ -41,8 +50,10 @@ export default function UnitChapterSelector({ chapters }: Props) {
     }
 
     const params = new URLSearchParams({
+      unit: unitId,
       chapters: selectedChapterIds.join(","),
       mode,
+      count,
     });
     router.push(`/quiz?${params.toString()}`);
   }
@@ -101,6 +112,28 @@ export default function UnitChapterSelector({ chapters }: Props) {
                 className="accent-teal-700"
               />
               {quizMode.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-6">
+        <legend className="text-sm font-semibold text-slate-700">問題数</legend>
+        <div className="mt-3 grid gap-2 sm:grid-cols-4">
+          {quizCounts.map((quizCount) => (
+            <label
+              key={quizCount.id}
+              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-3 text-sm transition hover:border-teal-500"
+            >
+              <input
+                type="radio"
+                name="quiz-count"
+                value={quizCount.id}
+                checked={count === quizCount.id}
+                onChange={() => setCount(quizCount.id)}
+                className="accent-teal-700"
+              />
+              {quizCount.label}
             </label>
           ))}
         </div>

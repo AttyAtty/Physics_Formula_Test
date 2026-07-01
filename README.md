@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 物理公式 小テストメーカー
 
-## Getting Started
+## 概要
 
-First, run the development server:
+このアプリは、高校物理の公式を単元・章ごとに整理し、公式暗記用の小テストを作成・印刷できるWebアプリです。
+
+生徒が公式をなかなか覚えられず、問題演習に入る前の基礎知識でつまずいてしまうことがあるため、公式を反復して確認できる教材作成ツールとして開発しました。塾講師が授業前後の短時間確認、宿題プリント、苦手範囲の復習教材をすばやく作れることを目指しています。
+
+## 開発背景
+
+物理では、公式を覚えるだけでなく「どの場面でどの公式を使うか」を判断することが重要です。しかし、公式そのものが定着していない段階では、問題文を読んでも使うべき法則や解法に入れません。
+
+特に記憶に苦手意識がある生徒に対しては、いきなり演習問題を解かせるよりも、公式名・公式・意味を短いサイクルで反復して確認する仕組みが必要です。
+
+そこで、単元や章を指定して、必要な公式だけを小テスト形式で印刷できるアプリを作成しました。塾や学校、家庭学習で、5分から10分程度の確認テストとして使うことを想定しています。
+
+## 主な機能
+
+### 単元別の公式管理
+
+- 力学
+- 熱力学
+- 波
+- 電磁気
+- 原子
+
+### 章別の公式一覧表示
+
+- 各単元の中に細かい章を用意
+- 章ごとに公式名・公式・説明を確認可能
+- 数式はKaTeXで見やすく表示
+
+### 小テスト作成機能
+
+- 単元全体から出題
+- 章ごとに出題
+- チェックした複数章から出題
+- 全範囲から出題
+- 問題数を選択可能
+- 問題順をランダム化
+
+### 出題モード
+
+- 公式名から公式を書く
+- 公式を見て公式名を書く
+- 穴埋め形式で公式を完成させる
+
+### 印刷対応
+
+- ブラウザの印刷機能でプリント化
+- A4印刷を想定
+- 2段組みレイアウト
+- 点数記入欄つき
+- 通常印刷と解答付き印刷に対応
+
+### KaTeXによる数式表示
+
+- 指数や分数を見やすい数式表記で表示
+- 公式一覧、問題、解答表示に対応
+- `\frac{1}{2}mv^2` のような式を自然な数式として表示
+
+## 対象ユーザー
+
+- 高校物理を学ぶ生徒
+- 物理の公式暗記に苦手意識がある生徒
+- 塾講師・学校教員
+- 公式確認用の小テストを短時間で作りたい人
+- 家庭学習用の反復プリントを作りたい人
+
+## 使い方
+
+1. ホーム画面で単元を選びます。
+2. 単元ページで章一覧を確認します。
+3. 章ページで公式名・公式・説明を確認します。
+4. 小テストにしたい章にチェックを入れます。
+5. 出題モードを選びます。
+6. 問題数を選びます。
+7. 小テストページを開きます。
+8. 必要に応じて「解答表示」で答えを確認します。
+9. 「印刷する」ボタンからプリントします。
+10. 解答も一緒に印刷したい場合は「解答付きで印刷」を使います。
+
+## 出題モードの説明
+
+### 公式名 → 公式
+
+公式名を見て、対応する公式を自力で書くモードです。公式を白紙から再現できるかを確認できるため、最終的な暗記確認に向いています。
+
+### 公式 → 公式名
+
+数式を見て、その公式が何を表しているかを答えるモードです。公式と物理法則・現象の対応づけを確認するのに向いています。
+
+### 穴埋め
+
+公式の一部を空欄にして完成させるモードです。いきなり白紙で公式を書くのが難しい生徒でも取り組みやすく、公式の形を思い出す練習に向いています。
+
+## 教育的な狙い
+
+このアプリは、公式暗記を単なる丸暗記で終わらせないことを意識しています。
+
+公式名、数式、説明をセットで確認することで、「何のための公式なのか」を意識しながら反復できます。また、小テスト形式にすることで、短いサイクルで何度も確認できます。
+
+穴埋め問題から始めて、慣れてきたら公式名から白紙で再現する形式へ移行するなど、生徒の習熟度に合わせて段階的に使えます。苦手な章だけを指定して出題できるため、問題演習前の準備や弱点補強にも使いやすい教材作成ツールです。
+
+## 技術構成
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- KaTeX / react-katex
+- GitHub
+- Vercelでの公開を想定
+
+## ローカルでの起動方法
+
+依存関係をインストールします。
+
+```bash
+npm install
+```
+
+開発サーバーを起動します。
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで以下にアクセスします。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ビルド確認
 
-## Learn More
+Lintを実行します。
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+本番ビルドを確認します。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+## Vercelで公開する想定
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+このアプリはNext.jsで作成しているため、Vercelを使うと比較的簡単に公開できます。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. GitHubにこのプロジェクトをpushします。
+
+   ```bash
+   git status
+   git add .
+   git commit -m "Update app"
+   git push
+   ```
+
+2. [Vercel](https://vercel.com/) にログインします。
+3. ダッシュボードからGitHubリポジトリをImportします。
+4. Framework Presetは `Next.js` を選びます。
+5. 必要な設定を確認し、`Deploy` を押します。
+6. デプロイ完了後に発行されたURLからアプリを利用できます。
+
+以後は、GitHubにpushするとVercel側で自動的に再デプロイされます。
+
+## ディレクトリ構成
+
+```text
+app/
+  page.tsx                  ホーム画面
+  unit/[unitId]/page.tsx    単元ページ
+  chapter/[chapterId]/page.tsx
+  quiz/page.tsx             小テストページ
+components/
+  FormulaMath.tsx           KaTeX数式表示
+  PrintButton.tsx           印刷ボタン
+  QuizQuestionList.tsx      小テスト問題一覧
+  UnitChapterSelector.tsx   章選択・出題設定
+data/
+  formulas.ts               単元・章・公式データ
+types/
+  formula.ts                型定義
+```
+
+## 今後の改善案
+
+- 生徒別の正答率記録
+- 間違えた公式だけを再出題する機能
+- 公式に対応する図解・イメージ表示
+- 難易度別の出題
+- 解答用紙と問題用紙の分離
+- スマホ・タブレット向けUIの改善
+- 公式データの追加・精査
+
+## 注意事項
+
+- このアプリは学習補助用のツールです。公式の理解や問題演習を完全に代替するものではありません。
+- 物理の公式は、教科書・学校・授業方針によって表記や符号規約が異なる場合があります。
+- 特に熱力学の仕事の符号、電磁気の向きの扱い、波の干渉条件などは、教材によって表現が変わることがあります。
+- 実際に授業や家庭学習で使う場合は、使用している教材や授業方針に合わせて `data/formulas.ts` の公式データを確認・修正してください。
+
+## README更新時の保存例
+
+READMEを確認して問題なければ、以下のようにGitへ保存できます。
+
+```bash
+git status
+git add README.md
+git commit -m "Improve README documentation"
+git push
+```

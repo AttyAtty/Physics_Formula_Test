@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FormulaMath from "@/components/FormulaMath";
 import { getChapterById, getFormulasByChapter, getUnitById } from "@/data/formulas";
 
 type Props = {
@@ -49,9 +50,10 @@ export default async function ChapterPage({ params }: Props) {
               className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
             >
               <h2 className="text-xl font-semibold">{formula.name}</h2>
-              <p className="mt-3 rounded-md bg-slate-100 px-4 py-3 font-mono text-lg">
-                {formula.expression}
-              </p>
+              <FormulaMath
+                math={formula.formula}
+                className="mt-3 overflow-x-auto rounded-md bg-slate-100 px-4 py-3 text-lg"
+              />
               <p className="mt-3 leading-7 text-slate-600">{formula.description}</p>
             </article>
           ))}

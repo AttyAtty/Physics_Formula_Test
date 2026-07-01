@@ -111,6 +111,9 @@ export default async function QuizPage({ searchParams }: Props) {
     .filter((selectedChapter) => selectedChapter !== undefined);
   const allMatchingFormulas = getFormulasByChapters(chapterIds);
   const quizFormulas = limitFormulas(shuffleFormulas(allMatchingFormulas), count);
+  const midpoint = Math.ceil(quizFormulas.length / 2);
+  const leftQuestions = quizFormulas.slice(0, midpoint);
+  const rightQuestions = quizFormulas.slice(midpoint);
   const currentParams = new URLSearchParams();
 
   if (mode) {
@@ -132,8 +135,8 @@ export default async function QuizPage({ searchParams }: Props) {
   currentParams.set("count", count);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-10 text-slate-950 print:bg-white print:px-0 print:py-0">
-      <div className="mx-auto flex max-w-4xl flex-col gap-8 print:max-w-none print:gap-5">
+    <main className="quiz-print-page min-h-screen bg-slate-50 px-6 py-10 text-slate-950 print:bg-white">
+      <div className="print-container mx-auto flex w-full max-w-4xl flex-col gap-8 print:gap-4">
         <div className="no-print flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="text-sm font-semibold text-teal-700">
             ホームへ戻る
@@ -141,21 +144,46 @@ export default async function QuizPage({ searchParams }: Props) {
         </div>
 
         <section className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm print:border-0 print:p-0 print:shadow-none">
-          <div className="border-b border-slate-200 pb-5 print:border-slate-400">
-            <p className="text-sm font-semibold text-slate-500">物理公式 小テスト</p>
-            <h1 className="mt-2 text-3xl font-bold">{quizModeLabels[mode]}</h1>
-            <div className="mt-4 grid gap-2 text-sm text-slate-600 sm:grid-cols-2 print:grid-cols-2">
-              <p>
-                範囲:{" "}
-                {selectedChapters.length > 0
-                  ? selectedChapters.map((selectedChapter) => selectedChapter.name).join("、")
-                  : "未選択"}
+          <header className="quiz-header border-b border-slate-200 pb-5 print:border-slate-500">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-500 print:text-slate-700">
+                物理公式 小テスト
               </p>
-              <p>問題数: {quizCountLabels[count]}</p>
-              <p>出題: {quizFormulas.length}問</p>
-              <p>氏名: ____________________</p>
+              <h1 className="mt-1 text-3xl font-bold print:text-2xl">
+                {quizModeLabels[mode]}
+              </h1>
+              <dl className="mt-4 grid gap-2 text-sm text-slate-600 print:text-slate-900">
+                <div>
+                  <dt className="inline font-semibold">範囲: </dt>
+                  <dd className="inline">
+                    {selectedChapters.length > 0
+                      ? selectedChapters
+                          .map((selectedChapter) => selectedChapter.name)
+                          .join("、")
+                      : "未選択"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold">問題数: </dt>
+                  <dd className="inline">{quizCountLabels[count]}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold">出題数: </dt>
+                  <dd className="inline">{quizFormulas.length}問</dd>
+                </div>
+              </dl>
             </div>
-          </div>
+
+            <div className="score-area">
+              <p className="name-line text-sm font-semibold text-slate-700">
+                氏名: ____________________
+              </p>
+              <div className="score-box mt-3">
+                <p className="text-sm font-bold">点数</p>
+                <p className="score-value">　　　/ {quizFormulas.length}</p>
+              </div>
+            </div>
+          </header>
 
           <div className="no-print mt-6">
             <p className="text-sm font-semibold text-slate-700">問題数</p>
@@ -176,7 +204,12 @@ export default async function QuizPage({ searchParams }: Props) {
             </div>
           </div>
 
-          <QuizQuestionList formulas={quizFormulas} mode={mode} />
+          <QuizQuestionList
+            leftQuestions={leftQuestions}
+            rightQuestions={rightQuestions}
+            mode={mode}
+            rightStartNumber={midpoint + 1}
+          />
         </section>
       </div>
     </main>

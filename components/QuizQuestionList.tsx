@@ -1,32 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import FormulaMath from "@/components/FormulaMath";
 import PrintButton from "@/components/PrintButton";
 import type { Formula, QuizMode } from "@/types/formula";
 
 type Props = {
-  formulas: Formula[];
+  leftQuestions: Formula[];
+  rightQuestions: Formula[];
   mode: QuizMode;
+  rightStartNumber: number;
 };
-
-function getAnswer(formula: Formula, mode: QuizMode) {
-  if (mode === "name-to-formula") {
-    return formula.expression;
-  }
-
-  if (mode === "formula-to-name") {
-    return formula.name;
-  }
-
-  return formula.answer;
-}
 
 function renderQuestion(formula: Formula, mode: QuizMode) {
   if (mode === "name-to-formula") {
     return (
       <>
         <p className="font-semibold">{formula.name}</p>
-        <div className="mt-3 h-14 border-b border-slate-400" />
+        <div className="answer-line mt-1.5 h-8 border-b border-slate-400" />
       </>
     );
   }
@@ -34,10 +25,11 @@ function renderQuestion(formula: Formula, mode: QuizMode) {
   if (mode === "formula-to-name") {
     return (
       <>
-        <p className="rounded-md bg-slate-100 px-4 py-3 font-mono text-lg print:bg-white print:px-0">
-          {formula.expression}
-        </p>
-        <div className="mt-3 h-12 border-b border-slate-400" />
+        <FormulaMath
+          math={formula.formula}
+          className="quiz-formula mt-1.5 overflow-x-auto rounded-md bg-slate-100 px-3 py-1.5 text-base print:bg-white print:px-0"
+        />
+        <div className="answer-line mt-1.5 h-7 border-b border-slate-400" />
       </>
     );
   }
@@ -45,16 +37,66 @@ function renderQuestion(formula: Formula, mode: QuizMode) {
   return (
     <>
       <p className="font-semibold">{formula.name}</p>
-      <p className="mt-3 rounded-md bg-slate-100 px-4 py-3 font-mono text-lg print:bg-white print:px-0">
-        {formula.blankExpression}
-      </p>
-      <div className="mt-3 h-10 border-b border-slate-400" />
+      <FormulaMath
+        math={formula.blankFormula}
+        className="quiz-formula mt-1.5 overflow-x-auto rounded-md bg-slate-100 px-3 py-1.5 text-base print:bg-white print:px-0"
+      />
+      <div className="answer-line mt-1.5 h-7 border-b border-slate-400" />
     </>
   );
 }
 
-export default function QuizQuestionList({ formulas, mode }: Props) {
+function AnswerDisplay({ formula, mode }: { formula: Formula; mode: QuizMode }) {
+  const isFormulaAnswer = mode === "name-to-formula" || mode === "fill-blank";
+
+  return (
+    <div className="quiz-answer-content">
+      <span className="shrink-0">答え:</span>
+      {isFormulaAnswer ? (
+        <FormulaMath
+          math={formula.formula}
+          className="answer-formula min-w-0 flex-1 overflow-x-auto"
+        />
+      ) : (
+        <span className="min-w-0 flex-1">{formula.name}</span>
+      )}
+    </div>
+  );
+}
+
+function renderQuizItem(
+  formula: Formula,
+  mode: QuizMode,
+  questionNumber: number,
+  showAnswers: boolean,
+) {
+  return (
+    <li key={formula.id} className="quiz-item break-inside-avoid">
+      <div className="flex gap-2.5">
+        <span className="w-7 shrink-0 font-semibold">{questionNumber}.</span>
+        <div className="min-w-0 flex-1">
+          {renderQuestion(formula, mode)}
+          <div
+            className={`quiz-answer mt-2 rounded-md border border-teal-200 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 ${
+              showAnswers ? "block" : "hidden"
+            }`}
+          >
+            <AnswerDisplay formula={formula} mode={mode} />
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export default function QuizQuestionList({
+  leftQuestions,
+  rightQuestions,
+  mode,
+  rightStartNumber,
+}: Props) {
   const [showAnswers, setShowAnswers] = useState(false);
+  const questionCount = leftQuestions.length + rightQuestions.length;
 
   useEffect(() => {
     function removePrintAnswersClass() {
@@ -74,7 +116,7 @@ export default function QuizQuestionList({ formulas, mode }: Props) {
     window.print();
   }
 
-  if (formulas.length === 0) {
+  if (questionCount === 0) {
     return <p className="mt-6 text-slate-600">出題できる公式がありません。</p>;
   }
 
@@ -98,25 +140,18 @@ export default function QuizQuestionList({ formulas, mode }: Props) {
         </button>
       </div>
 
-      <ol className="mt-6 grid gap-6">
-        {formulas.map((formula, index) => (
-          <li key={formula.id} className="break-inside-avoid">
-            <div className="flex gap-4">
-              <span className="font-semibold">{index + 1}.</span>
-              <div className="flex-1">
-                {renderQuestion(formula, mode)}
-                <p
-                  className={`quiz-answer mt-3 rounded-md border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-900 ${
-                    showAnswers ? "block" : "hidden"
-                  }`}
-                >
-                  答え: {getAnswer(formula, mode)}
-                </p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="quiz-grid quiz-columns mt-5">
+        <ol className="quiz-column">
+          {leftQuestions.map((formula, index) =>
+            renderQuizItem(formula, mode, index + 1, showAnswers),
+          )}
+        </ol>
+        <ol className="quiz-column">
+          {rightQuestions.map((formula, index) =>
+            renderQuizItem(formula, mode, rightStartNumber + index, showAnswers),
+          )}
+        </ol>
+      </div>
     </>
   );
 }

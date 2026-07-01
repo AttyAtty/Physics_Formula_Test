@@ -22,12 +22,16 @@ export type Chapter = {
   description: string;
 };
 
-export type Formula = {
+export type FormulaItem = {
   id: string;
-  chapterId: string;
+  unit: UnitId;
+  unitName: string;
+  chapter: string;
+  chapterName: string;
   name: string;
-  expression: string;
+  formula: string;
+  blankFormula: string;
   description: string;
-  blankExpression: string;
-  answer: string;
 };
+
+export type Formula = FormulaItem;

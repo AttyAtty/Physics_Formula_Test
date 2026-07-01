@@ -3,7 +3,7 @@ export type UnitId =
   | "thermodynamics"
   | "waves"
   | "electromagnetism"
-  | "atoms"
+  | "atomic"
   | "all";
 
 export type QuizMode = "name-to-formula" | "formula-to-name" | "fill-blank";

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ChapterIllustration from "@/components/ChapterIllustration";
 import FormulaMath from "@/components/FormulaMath";
 import { getChapterById, getFormulasByChapter, getUnitById } from "@/data/formulas";
 
@@ -42,6 +43,8 @@ export default async function ChapterPage({ params }: Props) {
             </p>
           </div>
         </div>
+
+        <ChapterIllustration chapterId={chapter.id} />
 
         <section className="grid gap-4">
           {chapterFormulas.map((formula) => (

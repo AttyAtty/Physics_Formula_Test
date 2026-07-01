@@ -145,27 +145,6 @@ npm run lint
 npm run build
 ```
 
-## Vercelで公開する想定
-
-このアプリはNext.jsで作成しているため、Vercelを使うと比較的簡単に公開できます。
-
-1. GitHubにこのプロジェクトをpushします。
-
-   ```bash
-   git status
-   git add .
-   git commit -m "Update app"
-   git push
-   ```
-
-2. [Vercel](https://vercel.com/) にログインします。
-3. ダッシュボードからGitHubリポジトリをImportします。
-4. Framework Presetは `Next.js` を選びます。
-5. 必要な設定を確認し、`Deploy` を押します。
-6. デプロイ完了後に発行されたURLからアプリを利用できます。
-
-以後は、GitHubにpushするとVercel側で自動的に再デプロイされます。
-
 ## ディレクトリ構成
 
 ```text
@@ -202,13 +181,4 @@ types/
 - 特に熱力学の仕事の符号、電磁気の向きの扱い、波の干渉条件などは、教材によって表現が変わることがあります。
 - 実際に授業や家庭学習で使う場合は、使用している教材や授業方針に合わせて `data/formulas.ts` の公式データを確認・修正してください。
 
-## README更新時の保存例
 
-READMEを確認して問題なければ、以下のようにGitへ保存できます。
-
-```bash
-git status
-git add README.md
-git commit -m "Improve README documentation"
-git push
-```

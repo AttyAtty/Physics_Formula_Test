@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/apple-icon",
+    icon: "/physiq-icon.png",
+    shortcut: "/physiq-icon.png",
+    apple: "/physiq-icon.png",
   },
 };
 

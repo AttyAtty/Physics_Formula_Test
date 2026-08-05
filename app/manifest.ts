@@ -15,20 +15,10 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education"],
     icons: [
       {
-        src: "/physiq-app-icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/physiq-icon.png",
+        sizes: "1254x1254",
+        type: "image/png",
         purpose: "any",
-      },
-      {
-        src: "/icon",
-        sizes: "64x64",
-        type: "image/png",
-      },
-      {
-        src: "/apple-icon",
-        sizes: "180x180",
-        type: "image/png",
       },
     ],
   };

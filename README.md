@@ -27,10 +27,8 @@ PhysiQ（フィジキュー）は、公式と模式図で理解を深め、ク�
 
 ### ロゴ・アイコン
 
-- 横長ロゴ：`public/physiq-logo-horizontal.svg`
-- 正方形アイコン：`public/physiq-app-icon.svg`
-- favicon：`public/favicon.svg`
-- Apple touch icon：`app/apple-icon.tsx`
+- 横長ロゴ：`public/physiq-logo.png`
+- 正方形アイコン / favicon / Apple touch icon：`public/physiq-icon.png`
 - OGP画像：`app/opengraph-image.tsx`
 
 ## 開発背景
@@ -181,8 +179,6 @@ app/
   page.tsx                  ホーム画面
   layout.tsx                共通metadata・ルートレイアウト
   manifest.ts              Web App Manifest
-  icon.tsx                 アプリアイコン
-  apple-icon.tsx           Apple touch icon
   opengraph-image.tsx      OGP画像
   unit/[unitId]/page.tsx    単元ページ
   chapter/[chapterId]/page.tsx
@@ -200,9 +196,8 @@ data/
 types/
   formula.ts                型定義
 public/
-  physiq-logo-horizontal.svg
-  physiq-app-icon.svg
-  favicon.svg
+  physiq-logo.png
+  physiq-icon.png
 ```
 
 ## 今後の改善案

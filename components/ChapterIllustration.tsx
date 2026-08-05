@@ -458,12 +458,13 @@ export default function ChapterIllustration({ chapterId }: { chapterId: string }
   const { Illustration } = entry;
 
   return (
-    <section className="max-w-3xl rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+    <section aria-labelledby="chapter-visual-title" className="max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="mb-4">
-        <h2 className="text-xl font-semibold">この章のイメージ</h2>
+        <p className="text-[10px] font-black tracking-[0.18em] text-brand-blue">VISUAL GUIDE</p>
+        <h2 id="chapter-visual-title" className="mt-1 text-xl font-black text-brand-navy">現象をイメージする</h2>
         <p className="mt-1 text-sm font-medium text-slate-500">{entry.title}</p>
       </div>
-      <div className="overflow-hidden rounded-md border border-slate-100 bg-slate-50 px-3 py-4">
+      <div className="overflow-hidden rounded-md border border-brand-soft bg-blue-50/40 px-3 py-4">
         <Illustration />
       </div>
       <p className="mt-4 text-sm leading-6 text-slate-600">{entry.caption}</p>

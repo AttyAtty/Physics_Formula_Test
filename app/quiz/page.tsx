@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import AppHeader from "@/components/AppHeader";
+import AppFooter from "@/components/AppFooter";
 import QuizQuestionList from "@/components/QuizQuestionList";
 import {
   getChapterById,
@@ -9,6 +12,11 @@ import type { Formula, QuizCount, QuizMode } from "@/types/formula";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export const metadata: Metadata = {
+  title: "理解をクイズで確認",
+  description: "学習した物理公式を、範囲と出題形式を選んで確認できます。",
 };
 
 const quizModeLabels: Record<QuizMode, string> = {
@@ -135,27 +143,33 @@ export default async function QuizPage({ searchParams }: Props) {
   currentParams.set("count", count);
 
   return (
-    <main className="quiz-print-page min-h-screen bg-slate-50 px-6 py-10 text-slate-950 print:bg-white">
+    <div className="min-h-screen bg-white text-brand-navy">
+      <AppHeader />
+    <main id="main-content" className="quiz-print-page px-5 py-10 sm:px-8 print:bg-white">
       <div className="print-container mx-auto flex w-full max-w-4xl flex-col gap-8 print:gap-4">
         <div className="no-print flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="text-sm font-semibold text-teal-700">
-            ホームへ戻る
+          <Link href="/" className="text-sm font-bold text-brand-blue">
+            ← ホームへ戻る
           </Link>
         </div>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm print:border-0 print:p-0 print:shadow-none">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 print:border-0 print:p-0 print:shadow-none">
           <header className="quiz-header border-b border-slate-200 pb-5 print:border-slate-500">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-slate-500 print:text-slate-700">
-                物理公式 小テスト
+                PhysiQ · PHYSICS QUIZ
               </p>
-              <h1 className="mt-1 text-3xl font-bold print:text-2xl">
-                {quizModeLabels[mode]}
+              <h1 className="mt-1 text-3xl font-black text-brand-navy print:text-2xl">
+                理解をクイズで確認
               </h1>
-              <dl className="mt-4 grid gap-2 text-sm text-slate-600 print:text-slate-900">
-                <div>
-                  <dt className="inline font-semibold">範囲: </dt>
-                  <dd className="inline">
+              <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-3 print:grid-cols-3 print:text-slate-900">
+                <div className="rounded-xl border border-blue-200 bg-blue-50/40 px-4 py-3 print:border-0 print:bg-white print:p-0">
+                  <dt className="text-[10px] font-black tracking-[0.14em] text-brand-blue print:text-slate-600">出題モード</dt>
+                  <dd className="mt-1 font-bold text-brand-navy">{quizModeLabels[mode]}</dd>
+                </div>
+                <div className="rounded-xl border border-blue-200 bg-blue-50/40 px-4 py-3 print:border-0 print:bg-white print:p-0">
+                  <dt className="text-[10px] font-black tracking-[0.14em] text-brand-blue print:text-slate-600">範囲</dt>
+                  <dd className="mt-1 font-bold text-brand-navy">
                     {selectedChapters.length > 0
                       ? selectedChapters
                           .map((selectedChapter) => selectedChapter.name)
@@ -163,13 +177,9 @@ export default async function QuizPage({ searchParams }: Props) {
                       : "未選択"}
                   </dd>
                 </div>
-                <div>
-                  <dt className="inline font-semibold">問題数: </dt>
-                  <dd className="inline">{quizCountLabels[count]}</dd>
-                </div>
-                <div>
-                  <dt className="inline font-semibold">出題数: </dt>
-                  <dd className="inline">{quizFormulas.length}問</dd>
+                <div className="rounded-xl border border-blue-200 bg-blue-50/40 px-4 py-3 print:border-0 print:bg-white print:p-0">
+                  <dt className="text-[10px] font-black tracking-[0.14em] text-brand-blue print:text-slate-600">出題数</dt>
+                  <dd className="mt-1 font-bold text-brand-navy">{quizFormulas.length}問 <span className="font-medium text-slate-500">（設定: {quizCountLabels[count]}）</span></dd>
                 </div>
               </dl>
             </div>
@@ -194,8 +204,8 @@ export default async function QuizPage({ searchParams }: Props) {
                   href={buildQuizHref(currentParams, quizCount)}
                   className={`rounded-md border px-4 py-2 text-sm font-semibold transition ${
                     count === quizCount
-                      ? "border-teal-700 bg-teal-700 text-white"
-                      : "border-slate-300 bg-white text-slate-900 hover:border-teal-600 hover:text-teal-700"
+                      ? "border-brand-blue bg-brand-blue text-white"
+                      : "border-slate-300 bg-white text-slate-900 hover:border-brand-sky hover:text-brand-blue"
                   }`}
                 >
                   {quizCountLabels[quizCount]}
@@ -213,5 +223,7 @@ export default async function QuizPage({ searchParams }: Props) {
         </section>
       </div>
     </main>
+    <AppFooter />
+    </div>
   );
 }

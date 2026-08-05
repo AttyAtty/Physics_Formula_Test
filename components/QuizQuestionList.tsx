@@ -77,7 +77,7 @@ function renderQuizItem(
         <div className="min-w-0 flex-1">
           {renderQuestion(formula, mode)}
           <div
-            className={`quiz-answer mt-2 rounded-md border border-teal-200 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 ${
+            className={`quiz-answer mt-2 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 ${
               showAnswers ? "block" : "hidden"
             }`}
           >
@@ -126,7 +126,7 @@ export default function QuizQuestionList({
         <button
           type="button"
           onClick={() => setShowAnswers((current) => !current)}
-          className="rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-teal-600 hover:text-teal-700"
+          className="rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-brand-blue transition hover:border-brand-blue hover:bg-brand-soft"
         >
           {showAnswers ? "解答を隠す" : "解答表示"}
         </button>
@@ -134,7 +134,7 @@ export default function QuizQuestionList({
         <button
           type="button"
           onClick={printWithAnswers}
-          className="rounded-md bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
+          className="rounded-xl bg-brand-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-700"
         >
           解答付きで印刷
         </button>

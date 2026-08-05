@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="128" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
+  <title id="title">PhysiQ 横長ロゴ</title>
+  <desc id="desc">青いQと学習ドキュメント、物理軌道のシンボルに、PhysiQ、フィジキュー、物理学習アプリの文字を組み合わせたロゴ</desc>
+  <defs>
+    <linearGradient id="q-gradient" x1="14" y1="16" x2="106" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E6BFF"/>
+      <stop offset="1" stop-color="#27A4FF"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(8 8)">
+    <rect width="112" height="112" rx="30" fill="#E6F3FF"/>
+    <circle cx="54" cy="53" r="33" fill="none" stroke="url(#q-gradient)" stroke-width="16"/>
+    <path d="M75 76 94 95" fill="none" stroke="url(#q-gradient)" stroke-width="16" stroke-linecap="round"/>
+
+    <path d="M44 32h18l13 13v34H39V37a5 5 0 0 1 5-5Z" fill="#FFFFFF"/>
+    <path d="M62 32v13h13" fill="none" stroke="#B8DFFF" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M47 54h20M47 62c5-7 10 7 20 0M47 71h13" fill="none" stroke="#1E6BFF" stroke-width="3" stroke-linecap="round"/>
+
+    <ellipse cx="54" cy="53" rx="49" ry="20" fill="none" stroke="#27A4FF" stroke-width="2.5" stroke-dasharray="5 5" transform="rotate(-24 54 53)"/>
+    <circle cx="11" cy="69" r="5" fill="#00C2B8"/>
+  </g>
+
+  <g font-family="Inter, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif">
+    <text x="146" y="70" fill="#0B1D3A" font-size="50" font-weight="800" letter-spacing="-2">Physi<tspan fill="#1E6BFF">Q</tspan></text>
+    <text x="149" y="97" fill="#0B1D3A" font-size="15" font-weight="700" letter-spacing="1.5">フィジキュー</text>
+    <line x1="263" y1="86" x2="263" y2="101" stroke="#00C2B8" stroke-width="2"/>
+    <text x="278" y="98" fill="#52647D" font-size="14" font-weight="600" letter-spacing="1">物理学習アプリ</text>
+  </g>
+</svg>

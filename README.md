@@ -1,10 +1,37 @@
-# 物理公式 小テストメーカー
+# PhysiQ（フィジキュー）
 
 ## 概要
 
-このアプリは、高校物理の公式を単元・章ごとに整理し、公式暗記用の小テストを作成・印刷できるWebアプリです。
+PhysiQ（フィジキュー）は、公式と模式図で理解を深め、クイズで確かめられる物理公式学習アプリです。ブランド名は「Physics + Quiz」に由来します。
 
-生徒が公式をなかなか覚えられず、問題演習に入る前の基礎知識でつまずいてしまうことがあるため、公式を反復して確認できる教材作成ツールとして開発しました。塾講師が授業前後の短時間確認、宿題プリント、苦手範囲の復習教材をすばやく作れることを目指しています。
+高校物理の公式を単元・章ごとに確認し、数式・説明・模式図を通して現象への理解を深められます。学習した範囲から小テストを作成し、画面で答えを確認したり、授業・塾・自習用のプリントとして印刷したりできます。
+
+## ブランド
+
+- アプリ名：PhysiQ
+- 読み方：フィジキュー
+- 名前の由来：Physics + Quiz
+- 補助表記：物理学習アプリ / 物理公式学習アプリ
+- コンセプト：公式を覚える。その先へ。
+
+ロゴは「Q」「学習ドキュメント」「物理的な軌道と小球」を組み合わせています。白を基調に、濃紺・ブルー・シアンを使った、清潔で親しみやすい学習アプリのデザインです。
+
+### ブランドカラー
+
+- 濃紺 / メイン文字：`#0B1D3A`
+- メインブルー：`#1E6BFF`
+- 明るいブルー：`#27A4FF`
+- シアン / アクセント：`#00C2B8`
+- 淡いブルー背景：`#E6F3FF`
+- 白：`#FFFFFF`
+
+### ロゴ・アイコン
+
+- 横長ロゴ：`public/physiq-logo-horizontal.svg`
+- 正方形アイコン：`public/physiq-app-icon.svg`
+- favicon：`public/favicon.svg`
+- Apple touch icon：`app/apple-icon.tsx`
+- OGP画像：`app/opengraph-image.tsx`
 
 ## 開発背景
 
@@ -12,7 +39,7 @@
 
 特に記憶に苦手意識がある生徒に対しては、いきなり演習問題を解かせるよりも、公式名・公式・意味を短いサイクルで反復して確認する仕組みが必要です。
 
-そこで、単元や章を指定して、必要な公式だけを小テスト形式で印刷できるアプリを作成しました。塾や学校、家庭学習で、5分から10分程度の確認テストとして使うことを想定しています。
+そこで、公式を確認して現象をイメージし、必要な範囲をクイズで確かめられるアプリを作成しました。塾や学校、家庭学習で、日々の復習や5分から10分程度の確認テストとして使うことを想定しています。
 
 ## 主な機能
 
@@ -102,13 +129,15 @@
 
 穴埋め問題から始めて、慣れてきたら公式名から白紙で再現する形式へ移行するなど、生徒の習熟度に合わせて段階的に使えます。苦手な章だけを指定して出題できるため、問題演習前の準備や弱点補強にも使いやすい教材作成ツールです。
 
-## 技術構成
+## 使用技術
 
-- Next.js
+- Next.js 16（App Router）
+- React 19
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS 4
 - KaTeX / react-katex
-- GitHub
+- Next.js Metadata API / ImageResponse
+- ESLint
 - Vercelでの公開を想定
 
 ## ローカルでの起動方法
@@ -150,10 +179,18 @@ npm run build
 ```text
 app/
   page.tsx                  ホーム画面
+  layout.tsx                共通metadata・ルートレイアウト
+  manifest.ts              Web App Manifest
+  icon.tsx                 アプリアイコン
+  apple-icon.tsx           Apple touch icon
+  opengraph-image.tsx      OGP画像
   unit/[unitId]/page.tsx    単元ページ
   chapter/[chapterId]/page.tsx
   quiz/page.tsx             小テストページ
 components/
+  AppHeader.tsx             共通ヘッダー
+  AppFooter.tsx             共通フッター
+  BrandLogo.tsx             PhysiQロゴ
   FormulaMath.tsx           KaTeX数式表示
   PrintButton.tsx           印刷ボタン
   QuizQuestionList.tsx      小テスト問題一覧
@@ -162,16 +199,18 @@ data/
   formulas.ts               単元・章・公式データ
 types/
   formula.ts                型定義
+public/
+  physiq-logo-horizontal.svg
+  physiq-app-icon.svg
+  favicon.svg
 ```
 
 ## 今後の改善案
 
 - 生徒別の正答率記録
 - 間違えた公式だけを再出題する機能
-- 公式に対応する図解・イメージ表示
 - 難易度別の出題
 - 解答用紙と問題用紙の分離
-- スマホ・タブレット向けUIの改善
 - 公式データの追加・精査
 
 ## 注意事項

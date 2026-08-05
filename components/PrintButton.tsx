@@ -8,7 +8,7 @@ export default function PrintButton() {
         document.body.classList.remove("print-answers");
         window.print();
       }}
-      className="no-print rounded-md bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-800"
+      className="no-print rounded-xl bg-brand-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
     >
       印刷する
     </button>

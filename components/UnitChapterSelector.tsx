@@ -67,9 +67,9 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
   }
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
       <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-lg font-semibold">小テストを作成</h2>
+        <div><p className="text-[10px] font-black tracking-[0.18em] text-brand-blue">QUIZ BUILDER</p><h2 className="mt-1 text-xl font-black">小テストを作成</h2></div>
         <span className="text-sm text-slate-500">{selectedLabel}</span>
       </div>
 
@@ -77,13 +77,13 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
         {chapters.map((chapter) => (
           <label
             key={chapter.id}
-            className="flex cursor-pointer gap-3 rounded-md border border-slate-200 p-4 transition hover:border-teal-500"
+            className="flex cursor-pointer gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-brand-sky hover:bg-brand-soft/40"
           >
             <input
               type="checkbox"
               checked={selectedChapterIds.includes(chapter.id)}
               onChange={() => toggleChapter(chapter.id)}
-              className="mt-1 h-4 w-4 accent-teal-700"
+              className="mt-1 h-4 w-4 accent-brand-blue"
             />
             <span>
               <span className="block font-semibold text-slate-900">{chapter.name}</span>
@@ -101,7 +101,7 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
           {quizModes.map((quizMode) => (
             <label
               key={quizMode.id}
-              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-3 text-sm transition hover:border-teal-500"
+              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-3 text-sm transition hover:border-brand-sky"
             >
               <input
                 type="radio"
@@ -109,7 +109,7 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
                 value={quizMode.id}
                 checked={mode === quizMode.id}
                 onChange={() => setMode(quizMode.id)}
-                className="accent-teal-700"
+                className="accent-brand-blue"
               />
               {quizMode.label}
             </label>
@@ -123,7 +123,7 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
           {quizCounts.map((quizCount) => (
             <label
               key={quizCount.id}
-              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-3 text-sm transition hover:border-teal-500"
+              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-3 text-sm transition hover:border-brand-sky"
             >
               <input
                 type="radio"
@@ -131,7 +131,7 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
                 value={quizCount.id}
                 checked={count === quizCount.id}
                 onChange={() => setCount(quizCount.id)}
-                className="accent-teal-700"
+                className="accent-brand-blue"
               />
               {quizCount.label}
             </label>
@@ -143,9 +143,9 @@ export default function UnitChapterSelector({ chapters, unitId }: Props) {
         type="button"
         onClick={createQuiz}
         disabled={!canCreateQuiz}
-        className="mt-6 rounded-md bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="mt-6 rounded-xl bg-brand-blue px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
-        小テストを作る
+        小テストを作る →
       </button>
     </section>
   );

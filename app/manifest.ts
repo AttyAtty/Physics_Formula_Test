@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PhysiQ（フィジキュー）｜物理学習アプリ",
+    name: "PhysiQ",
     short_name: "PhysiQ",
-    description: "物理公式の確認・学習・小テスト作成ができる物理学習アプリ",
+    description: "高校物理の公式確認・学習・小テスト作成ができる物理学習アプリ",
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -15,10 +15,22 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education"],
     icons: [
       {
-        src: "/physiq-icon.png",
-        sizes: "1254x1254",
+        src: "/icons/icon-192.png",
+        sizes: "192x192",
         type: "image/png",
         purpose: "any",
+      },
+      {
+        src: "/icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

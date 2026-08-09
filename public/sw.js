@@ -1,14 +1,15 @@
-const CACHE_NAME = "physiq-shell-v4";
+const CACHE_NAME = "physiq-shell-v5";
 const PRECACHE_URLS = [
   "/",
   "/offline",
   "/manifest.webmanifest",
   "/physiq-logo.png",
-  "/icons/favicon-48.png",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon-maskable-512.png",
-  "/icons/apple-touch-icon.png",
+  "/favicon.ico",
+  "/icon.png",
+  "/apple-icon.png",
+  "/icons/physiq-icon-192-v3.png",
+  "/icons/physiq-icon-512-v3.png",
+  "/icons/physiq-maskable-512-v3.png",
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "physiq-shell-v1";
+const CACHE_NAME = "physiq-shell-v2";
 const PRECACHE_URLS = [
   "/",
   "/offline",
